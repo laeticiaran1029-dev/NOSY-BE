@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use Flight;
+use DomainException;
+use InvalidArgumentException;
 
 final class AccueilController
 {
@@ -160,6 +162,57 @@ final class AccueilController
             'message' => $message,
         ]);
     }
+    public function annuler(string $id): void
+    {
+        $jour = $this->jourDuFormulaire();
+        $idReservation = filter_var($id, FILTER_VALIDATE_INT);
+
+        if ($idReservation === false || $idReservation < 1) {
+            $this->page([
+                'jour' => $jour,
+                'message' => [
+                    'type' => 'erreur',
+                    'texte' => 'Le numéro de réservation est invalide.',
+                ],
+            ]);
+            return;
+        }
+
+        try {
+            $resultat = Annulation::annuler(Base::ouvrir(), $idReservation, $jour);
+        } catch (DomainException | InvalidArgumentException $exception) {
+            $this->page([
+                'jour' => $jour,
+                'message' => [
+                    'type' => 'erreur',
+                    'texte' => $exception->getMessage(),
+                ],
+            ]);
+            return;
+        }
+
+        $this->page([
+            'jour' => $jour,
+            'resultat' => [
+                'erreurs' => [],
+                'lignes' => [
+                    ['Jours avant l’arrivée', (string) $resultat['joursAvantArrivee']],
+                    ['Saison à l’arrivée', $resultat['hauteSaison'] ? 'Haute' : 'Hors haute saison'],
+                    ['Taux de pénalité', $resultat['pourcentage'] . ' %'],
+                    ['Pénalité', $resultat['penalite']],
+                    ['Remboursement', $resultat['remboursement']],
+                    ['Reste dû', $resultat['resteDu']],
+                ],
+                'detail' => [],
+                'reservable' => false,
+            ],
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'La réservation a été annulée.',
+            ],
+        ]);
+    }
+
     private function page(array $extra = []): void
     {
         $db = Base::ouvrir();

@@ -22,7 +22,8 @@
 | `Tarification`      | Détermine le coefficient de saison, le prix des nuits avec majoration week-end et la durée minimale (R5 à R7). |
 | `Remise`            | Calcule les remises de durée et de fidélité et choisit celle qui s'applique (R8 à R10).                        |
 | `Paiement`          | Calcule la taxe de séjour et l'acompte (R11, R12).                                                             |
-| `AccueilController` | Traite les routes de la page et du devis, appelle les règles métier et transmet le résultat à la vue.          |
+| `Annulation` | Calcule la pénalité, le remboursement et le reste dû, puis annule logiquement une réservation (R13, R14). |
+| `AccueilController` | Traite les routes de la page, du devis et de l'annulation, appelle les règles métier et transmet le résultat à la vue. |
 
 ## Cas limites repérés (au moins 5)
 

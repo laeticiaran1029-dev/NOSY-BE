@@ -12,9 +12,9 @@ $controller = new AccueilController();
 Flight::route('GET /', [$controller, 'accueil']);
 Flight::route('POST /devis', [$controller, 'devis']);
 Flight::route('POST /reserver', [$controller, 'reserver']);
+Flight::route('POST /annuler/@id', [$controller, 'annuler']);
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
