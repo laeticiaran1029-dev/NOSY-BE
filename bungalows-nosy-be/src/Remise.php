@@ -42,4 +42,26 @@ class Remise
         }
         return 0;
     }
+
+    public static function calculer(int $sousTotal, int $pctDuree, int $pctFidelite): array
+    {
+        $pourcentage = max($pctDuree, $pctFidelite);
+
+        if ($pourcentage === 0) {
+            $type = 'aucune';
+        } elseif ($pctDuree >= $pctFidelite) {
+            $type = 'longue durée';
+        } else {
+            $type = 'fidélité';
+        }
+
+        $montant = intdiv($sousTotal * $pourcentage + 50, 100);
+
+        return [
+            'type'        => $type,
+            'pourcentage' => $pourcentage,
+            'montant'     => $montant,
+            'net'         => $sousTotal - $montant,
+        ];
+    }
 }
