@@ -27,6 +27,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 7 | 15:17| claude, Sonnet 5.5 | Écrire la règle R12 (acompte). | Gardée : code de `acompte()` proposé par l'IA. | (à préciser, ou « aucune ») | Cas A, B, D, D2, F et G comparés au sujet. | `63c32bc` |
 | 8 | HEURE_R15 | claude, Sonnet 5.5 | Écrire la réservation protégée et la route `POST /reserver`. | Gardée : code de `Reservation.php` proposé par l'IA ; `AccueilController.php` et `index.php` modifiés directement par l'IA. | (à préciser, ou « aucune ») | Test par l'IA sur une copie du projet : réservation puis refus. | `15d9fba` |
 | 9 | 16h00 | claude, Sonnet 5.5 | Écrire et tester le script de preuve de concurrence. | Gardée : code de `concurrence.php` proposé par l'IA. | Déplacement du fichier à la racine. | Script lancé : 2 réservations sans verrou, 1 avec. | `84939bd` |
+| 10 | 16h12 | claude, Sonnet 5.5 | Répondre à la question 7 sur la double réservation. | Gardée : réponse écrite par l'IA dans `NOTES.md`. | Aucune | Comparée au résultat de `concurrence.php`. | `7431f5f` |
+| 11 | 16:14| claude, Sonnet 5.5 | Répondre aux questions 3 et 4. | Gardée : réponses écrites par l'IA dans `NOTES.md`. | Aucune | Comparées aux exigences R9 à R11. | `7431f5f` |
 
 ## Bilan personnel (trois à cinq lignes)
 
@@ -36,5 +38,5 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
