@@ -39,6 +39,15 @@ final class AccueilController
                     Validation::validerCapacite($saisie['adultes'], $saisie['enfants'], (int) $capacite)
                 );
             }
+
+            $erreurs = array_merge(
+                $erreurs,
+                Validation::validerDureeEtAdultes(
+                    $saisie['arrivee'],
+                    $saisie['depart'],
+                    $saisie['adultes']
+                )
+            );
         }
 
         $this->page([
@@ -46,13 +55,13 @@ final class AccueilController
             'jour' => $jour,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs === [] ? [['Contrôles R1 et R3', 'Dates et capacité valides']] : [],
+                'lignes' => $erreurs === [] ? [['Contrôles R1, R3 et R4', 'Demande valide']] : [],
                 'detail' => [],
                 'reservable' => false,
             ],
             'message' => $erreurs === [] ? [
                 'type' => 'ok',
-                'texte' => 'Les dates et la capacité passent les contrôles R1 et R3. La durée et la disponibilité ne sont pas encore vérifiées.',
+                'texte' => 'La demande passe les contrôles R1, R3 et R4. La disponibilité n’est pas encore vérifiée.',
             ] : null,
         ]);
     }

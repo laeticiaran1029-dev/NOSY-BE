@@ -43,4 +43,19 @@ class Validation
 
         return [];
     }
+
+    public static function validerDureeEtAdultes(string $arrivee, string $depart, int $adultes): array
+    {
+        $erreurs = [];
+
+        if (Dates::ecartJours($arrivee, $depart) > 30) {
+            $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+        }
+
+        if ($adultes < 1) {
+            $erreurs[] = 'La demande doit comprendre au moins un adulte.';
+        }
+
+        return $erreurs;
+    }
 }
