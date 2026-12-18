@@ -10,6 +10,8 @@ final class Tarification
     private const SAISON_BASSE = 100;
     private const SAISON_MOYENNE = 120;
     private const SAISON_HAUTE = 150;
+    private const WEEK_END = 120;
+    private const SEMAINE = 100;
 
     public static function coefficientSaison(string $date): int
     {
@@ -36,6 +38,25 @@ final class Tarification
         }
 
         return self::SAISON_BASSE;
+    }
+
+    public static function coefficientWeekEnd(string $date): int
+    {
+        $jour = Dates::lire($date);
+        if ($jour === null) {
+            throw new InvalidArgumentException('La date de la nuit doit être une vraie date au format AAAA-MM-JJ.');
+        }
+
+        return in_array($jour->format('N'), ['5', '6'], true)
+            ? self::WEEK_END
+            : self::SEMAINE;
+    }
+
+    public static function prixNuit(int $prixBase, string $date): int
+    {
+        $pourcentage = self::coefficientSaison($date) * self::coefficientWeekEnd($date);
+
+        return intdiv($prixBase * $pourcentage + 5000, 10000);
     }
 
     private static function estDansPeriode(string $date, string $debut, string $fin): bool

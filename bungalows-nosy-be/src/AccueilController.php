@@ -59,8 +59,7 @@ final class AccueilController
         $sousTotalSaisonnier = 0;
         if ($erreurs === [] && $prixBase !== null) {
             foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
-                $coefficient = Tarification::coefficientSaison($nuit);
-                $prixNuit = intdiv($prixBase * $coefficient + 50, 100);
+                $prixNuit = Tarification::prixNuit($prixBase, $nuit);
                 $detail[] = [$nuit, $prixNuit];
                 $sousTotalSaisonnier += $prixNuit;
             }
@@ -72,15 +71,15 @@ final class AccueilController
             'resultat' => [
                 'erreurs' => $erreurs,
                 'lignes' => $erreurs === [] ? [
-                    ['Contrôles R1 à R5', 'Demande acceptable'],
-                    ['Sous-total saisonnier (hors week-end)', $sousTotalSaisonnier],
+                    ['Contrôles R1 à R6', 'Demande acceptable'],
+                    ['Sous-total saisonnier et week-end', $sousTotalSaisonnier],
                 ] : [],
                 'detail' => $detail,
                 'reservable' => false,
             ],
             'message' => $erreurs === [] ? [
                 'type' => 'ok',
-                'texte' => 'Demande acceptable : les contrôles R1 à R5 sont passés. La majoration week-end et les autres éléments du devis ne sont pas encore appliqués.',
+                'texte' => 'Demande acceptable : les contrôles R1 à R6 sont passés. Le séjour minimal et les autres éléments du devis ne sont pas encore appliqués.',
             ] : null,
         ]);
     }
