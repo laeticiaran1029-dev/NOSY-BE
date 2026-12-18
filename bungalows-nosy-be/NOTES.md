@@ -31,6 +31,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 1. La condition :  'arrivee' => $dateArrivee,
                     'depart' => $dateDepart
 2. La disponibilité doit accepter une arrivée le jour du depart d'un autre client, car le premier client quitte le bungalow le meme jour. Le deuxième client peut donc arriver le meme jour, car le jour du depart ne compte pas comme une nuit dans le séjour.
+3. « Non cumulable » (R10) : le client a droit aux deux remises, mais seule la plus forte s'applique. « Non applicable » (R9) : la remise de fidélité n'existe pas si une nuit est en haute saison.
+4. La taxe n'est comptée que sur les 7 premières nuits : 2 000 Ar × 2 adultes × 7 = 28 000 Ar.
 
 ## Bogue le plus instructif
 
