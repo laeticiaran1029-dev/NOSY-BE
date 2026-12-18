@@ -20,16 +20,16 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | --- | ----- | -------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------- | ----------------- | ------------------------------------------- | -------------- |
 | 0   | 12h27 | Copilote, GPT luna 6 | deplace les fonction de index.php dans des fichier dedier pour avoir un route plus propre | Modifiée                              | -                 | relecture                                   | `bc1603b`      |
 | 1   | 14:41 | Copilote, GPT luna 6 | met les dates de verficiation exacte pour les tarification                                | gardée                                | -                 | jeu d'essai                                 | `8c65db5`      |
-| 2   |       |                      |                                                                                           |                                       |                   |                                             |                |
+| 2   | 16:10 | Copilote, GPT luna 6 | ajoute un bouton pour la date d'annulation                                                | gardée                                | -                 | eu d'essai                                  | `bf047bc`      |
 | 3   |       |                      |                                                                                           |                                       |                   |                                             |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : l'IA ne s'est pas trompé 
+2. Une chose comprise grâce à elle : la fonction array_merge au lieu de += sur un array
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : je sais expliquer tous ce que j'ai fait
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
