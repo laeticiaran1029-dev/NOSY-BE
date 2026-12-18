@@ -21,7 +21,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0   | 12h27 | Copilote, GPT luna 6 | deplace les fonction de index.php dans des fichier dedier pour avoir un route plus propre | Modifiée                              | -                 | relecture                                   | `bc1603b`      |
 | 1   | 14:41 | Copilote, GPT luna 6 | met les dates de verficiation exacte pour les tarification                                | gardée                                | -                 | jeu d'essai                                 | `8c65db5`      |
 | 2   | 16:10 | Copilote, GPT luna 6 | ajoute un bouton pour la date d'annulation                                                | gardée                                | -                 | eu d'essai                                  | `bf047bc`      |
-| 3   |       |                      |                                                                                           |                                       |                   |                                             |                |
+| 3   | 16:33 | Copilote, GPT luna 6 | ajoute une visuelle pour la rechrche de bungalow                                          | gardée                                | -                 | relecture                                   | `494c03f`      |
 
 ## Bilan personnel (trois à cinq lignes)
 
