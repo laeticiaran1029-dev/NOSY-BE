@@ -70,13 +70,41 @@ final class AccueilController
         }
 
         $detail = [];
-        $sousTotalSaisonnier = 0;
+        $lignes = [];
         if ($erreurs === [] && $prixBase !== null) {
+            $sousTotal = 0;
+            $hauteSaison = false;
             foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
                 $prixNuit = Tarification::prixNuit($prixBase, $nuit);
                 $detail[] = [$nuit, $prixNuit];
-                $sousTotalSaisonnier += $prixNuit;
+                $sousTotal += $prixNuit;
+                if (Tarification::coefficientSaison($nuit) === 150) {
+                    $hauteSaison = true;
+                }
             }
+            $nbNuits = count($detail);
+            $remise = Remise::calculer(
+                $sousTotal,
+                Remise::pourcentageDuree($nbNuits),
+                Remise::pourcentageFidelite($db, $saisie['email'], $jour, $hauteSaison)
+            );
+
+            $taxe = Paiement::taxe($saisie['adultes'], $nbNuits);
+            $acompte = Paiement::acompte($remise['net'], $saisie['arrivee'], $jour);
+
+            $libelleRemise = $remise['pourcentage'] === 0
+                ? 'Remise (aucune)'
+                : "Remise ({$remise['type']} {$remise['pourcentage']} %)";
+
+            $lignes = [
+                ['Nombre de nuits', (string) $nbNuits],
+                ['Sous-total', $sousTotal],
+                [$libelleRemise, $remise['montant']],
+                ['Net', $remise['net']],
+                ['Taxe de séjour (sur place)', $taxe],
+                ['Total', $remise['net'] + $taxe],
+                ['Acompte', $acompte],
+            ];
         }
 
         $this->page([
@@ -84,20 +112,16 @@ final class AccueilController
             'jour' => $jour,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs === [] ? [
-                    ['Contrôles R1 à R7', 'Demande acceptable'],
-                    ['Sous-total saisonnier et week-end', $sousTotalSaisonnier],
-                ] : [],
+                'lignes' => $lignes,
                 'detail' => $detail,
                 'reservable' => false,
             ],
             'message' => $erreurs === [] ? [
                 'type' => 'ok',
-                'texte' => 'Demande acceptable : les contrôles R1 à R7 sont passés. Les remises, la taxe et l’acompte restent à calculer.',
+                'texte' => 'Demande acceptable : voici votre devis.',
             ] : null,
         ]);
     }
-
     private function page(array $extra = []): void
     {
         $db = Base::ouvrir();
