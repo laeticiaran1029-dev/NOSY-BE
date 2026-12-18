@@ -24,19 +24,21 @@ final class AccueilController
         $saisie = $this->demande();
         $jour = $this->jourDuFormulaire();
         $erreurs = Validation::validerDates($saisie['arrivee'], $saisie['depart'], $jour);
+        $prixBase = null;
 
         if ($erreurs === []) {
             $db = Base::ouvrir();
-            $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+            $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
             $requete->execute(['id' => $saisie['id_bungalow']]);
-            $capacite = $requete->fetchColumn();
+            $bungalow = $requete->fetch();
 
-            if ($capacite === false) {
+            if ($bungalow === false) {
                 $erreurs[] = 'Le bungalow sélectionné n’existe pas.';
             } else {
+                $prixBase = (int) $bungalow['prix_base'];
                 $erreurs = array_merge(
                     $erreurs,
-                    Validation::validerCapacite($saisie['adultes'], $saisie['enfants'], (int) $capacite)
+                    Validation::validerCapacite($saisie['adultes'], $saisie['enfants'], (int) $bungalow['capacite'])
                 );
             }
 
@@ -53,18 +55,32 @@ final class AccueilController
                 $erreurs[] = 'Le bungalow est occupé sur cette période.';
         }
 
+        $detail = [];
+        $sousTotalSaisonnier = 0;
+        if ($erreurs === [] && $prixBase !== null) {
+            foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
+                $coefficient = Tarification::coefficientSaison($nuit);
+                $prixNuit = intdiv($prixBase * $coefficient + 50, 100);
+                $detail[] = [$nuit, $prixNuit];
+                $sousTotalSaisonnier += $prixNuit;
+            }
+        }
+
         $this->page([
             'saisie' => $saisie,
             'jour' => $jour,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs === [] ? [['Contrôles R1 à  R4', 'Demande acceptable']] : [],
-                'detail' => [],
+                'lignes' => $erreurs === [] ? [
+                    ['Contrôles R1 à R5', 'Demande acceptable'],
+                    ['Sous-total saisonnier (hors week-end)', $sousTotalSaisonnier],
+                ] : [],
+                'detail' => $detail,
                 'reservable' => false,
             ],
             'message' => $erreurs === [] ? [
                 'type' => 'ok',
-                'texte' => 'Demande acceptable : les contrôles R1 à R4 sont passés.',
+                'texte' => 'Demande acceptable : les contrôles R1 à R5 sont passés. La majoration week-end et les autres éléments du devis ne sont pas encore appliqués.',
             ] : null,
         ]);
     }
