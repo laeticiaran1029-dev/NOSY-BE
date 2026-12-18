@@ -16,11 +16,13 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
-|---|---|---|---|---|---|---|
-| 1 | 18/12 13h37 | 1 | Disponibilité (R2) | `6351d80` | Ylang 14→16/01, 13→15/01, 12→16/01 : occupé ; Ylang 16→18/01 : accepté ; Vanille 2→4/03 : fermé ; Vanille 27/02→01/03 et 8→10/03 : acceptés | J'avais oublié de modifier l'appel de la fonction d'erreur dans `AccueilController.php`. Je pensais donc que ma fonction ne fonctionnait pas. |
-| 2 | 18/12 14h14 | 2 | Remise de longue durée (R8) | `757b76f` | Pourcentage des cas B (7 nuits) : 10 % et F (14 nuits) : 15 % ; limites 6 nuits : 0 %, 13 nuits : 10 % | Faute de frappe (17 au lieu de 7) repérée par le test et corrigée. |
-| 3 | 18/12 14h31 | 2 | Remise de fidélité (R9) | `f8d8c39` | Pourcentage des cas D (Faly) : 8 %, D2 (Rakoto) : 5 %, E (Faly, haute saison) : aucune | Ligne `fetchColumn()` oubliée et lignes collées en double, corrigées. |
+| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+|---|---|---|---|---|---|---|---|
+| 1 | 13h11 | ChatGPT, mode Think | Vérifier et corriger ma classe `Disponnibilite` et ma fonction `estLibre()`. | Modifiée | Gestion de `$idIgnore` et correction des conditions de chevauchement. | Période déjà occupée : le message de refus s'affiche. | `e16781d` |
+| 2 | Vers 13h |claude, Sonnet 5.5 | Expliquer R2, relire et tester ma classe, brancher son appel dans la page. | Gardée et adaptée | Écriture de la classe, suppression de la ligne vide avant `<?php`, ajout de l'appel. | 7 cas testés avec un script fourni par l'IA. | `59011bb`, `6351d80` |
+| 3 | 14h11 |claude, Sonnet 5.5 | Écrire la règle R8. | Gardée : code proposé par l'IA. | Faute de frappe corrigée (17 au lieu de 7). | Test avec 6, 7, 13 et 14 nuits. | `757b76f` |
+| 4 | Vers 14h30 |claude, Sonnet 5.5 | Écrire la règle R9 et corriger les erreurs. | Gardée : code proposé par l'IA. | Ligne `fetchColumn()` ajoutée, doublons supprimés. | Script fourni par l'IA : 7 cas sur 7 réussis. | `f8d8c39` |
+| 5 | 14:53|claude, Sonnet 5.5 ,chatgpt mode think|,ecrire la requete de calculer(), Écrire la règle R10. | Gardée : code proposé par l'IA. | copier dans le projet| Remises des cas C, D, D2, E et F comparées au sujet. | `955a478` |
 
 ## Bilan personnel (trois à cinq lignes)
 

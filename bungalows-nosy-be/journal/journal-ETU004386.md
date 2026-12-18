@@ -11,7 +11,8 @@
 |---|---|---|---|---|---|---|
 | 1 | 18/12 13h37 | 1 | Disponibilité (R2) | `6351d80` | Même bungalow et mêmes dates : refus si la période est déjà occupée. | J'avais oublié de modifier l'appel de la fonction d'erreur dans `AccueilController.php`. Je pensais donc que ma fonction ne fonctionnait pas. |
 | 2 | 18/12 14h14 | 2 | Remise de longue durée (R8) | `757b76f` | 6 nuits : 0 %, 7 : 10 %, 13 : 10 %, 14 : 15 % | Faute de frappe (17 au lieu de 7) repérée par le test et corrigée. |
-| 3 | 18/12 14h31 | 2 | Remise de fidélité (R9) | `HASH_R9` | Faly : 8 %, Rakoto : 5 %, Rasoa et inconnu : 0 %, haute saison : 0 % | Ligne `fetchColumn()` oubliée et lignes collées en double, corrigées. |
+| 3 | 18/12 14h31 | 2 | Remise de fidélité (R9) | `HASH_R9` | Pourcentage des cas D (Faly) : 8 %, D2 (Rakoto) : 5 %, E (Faly, haute saison) : aucune | Ligne `fetchColumn()` oubliée et lignes collées en double, corrigées. |
+| 4 | 18/12 HEURE_R10 | 2 | Non-cumul des remises (R10) | `HASH_R10` | Remises des cas C : 133 200, D : 74 880, D2 : 46 800, E : aucune, F : 555 000 | On garde la remise la plus forte ; à égalité, la longue durée. |
 
 
 ## Relectures croisées
