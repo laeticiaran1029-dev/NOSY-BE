@@ -40,5 +40,5 @@
 |---|---|---|
 | 1 | `niveau-1` | `f0d161f` |
 | 2 | `niveau-2` | `d6854b4`|
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | `f0d161f3518ebbd39b0cd6ad396d504b52e57d7b`|
 
