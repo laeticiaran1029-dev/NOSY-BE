@@ -31,4 +31,31 @@ class Validation
 
         return $erreurs;
     }
+
+    public static function validerCapacite(int $adultes, int $enfants, int $capacite): array
+    {
+        $placesEnfants = intdiv($enfants, 2) + ($enfants % 2 > 0 ? 1 : 0);
+        $placesNecessaires = $adultes + $placesEnfants;
+
+        if ($placesNecessaires > $capacite) {
+            return ["Capacité dépassée : cette demande nécessite $placesNecessaires places, mais le bungalow n’en offre que $capacite."];
+        }
+
+        return [];
+    }
+
+    public static function validerDureeEtAdultes(string $arrivee, string $depart, int $adultes): array
+    {
+        $erreurs = [];
+
+        if (Dates::ecartJours($arrivee, $depart) > 30) {
+            $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+        }
+
+        if ($adultes < 1) {
+            $erreurs[] = 'La demande doit comprendre au moins un adulte.';
+        }
+
+        return $erreurs;
+    }
 }

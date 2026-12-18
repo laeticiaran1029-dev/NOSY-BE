@@ -25,18 +25,43 @@ final class AccueilController
         $jour = $this->jourDuFormulaire();
         $erreurs = Validation::validerDates($saisie['arrivee'], $saisie['depart'], $jour);
 
+        if ($erreurs === []) {
+            $db = Base::ouvrir();
+            $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+            $requete->execute(['id' => $saisie['id_bungalow']]);
+            $capacite = $requete->fetchColumn();
+
+            if ($capacite === false) {
+                $erreurs[] = 'Le bungalow sélectionné n’existe pas.';
+            } else {
+                $erreurs = array_merge(
+                    $erreurs,
+                    Validation::validerCapacite($saisie['adultes'], $saisie['enfants'], (int) $capacite)
+                );
+            }
+
+            $erreurs = array_merge(
+                $erreurs,
+                Validation::validerDureeEtAdultes(
+                    $saisie['arrivee'],
+                    $saisie['depart'],
+                    $saisie['adultes']
+                )
+            );
+        }
+
         $this->page([
             'saisie' => $saisie,
             'jour' => $jour,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs === [] ? [['Contrôle R1', 'Dates valides']] : [],
+                'lignes' => $erreurs === [] ? [['Contrôles R1, R3 et R4', 'Demande valide']] : [],
                 'detail' => [],
                 'reservable' => false,
             ],
             'message' => $erreurs === [] ? [
                 'type' => 'ok',
-                'texte' => 'Les dates passent le contrôle R1. La durée, la capacité et la disponibilité ne sont pas encore vérifiées.',
+                'texte' => 'La demande passe les contrôles R1, R3 et R4. La disponibilité n’est pas encore vérifiée.',
             ] : null,
         ]);
     }
