@@ -23,8 +23,13 @@
 | `Remise`            | Calcule les remises de durée et de fidélité et choisit celle qui s'applique (R8 à R10).                        |
 | `Paiement`          | Calcule la taxe de séjour et l'acompte (R11, R12).                                                             |
 | `Annulation` | Calcule la pénalité, le remboursement et le reste dû, puis annule logiquement une réservation (R13, R14). |
+<<<<<<< HEAD
 | `Reservation` | Vérifie la disponibilité et enregistre dans la même transaction (R15). |
 | `AccueilController` | Traite les routes de la page, du devis et de l'annulation, appelle les règles métier et transmet le résultat à la vue. |
+=======
+| `RechercheDisponibilite` | Cherche la première arrivée libre pour une durée donnée, sur un horizon d'un an (bonus A). |
+| `AccueilController` | Traite les routes de la page, du devis, de l'annulation et de recherche de disponibilité, puis transmet les résultats à la vue. |
+>>>>>>> 7c4f073 (bonus : classe RechercheDisponibilite)
 
 ## Cas limites repérés (au moins 5)
 

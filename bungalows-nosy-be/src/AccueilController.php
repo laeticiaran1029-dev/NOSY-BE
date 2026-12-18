@@ -213,6 +213,48 @@ final class AccueilController
         ]);
     }
 
+    public function rechercherDisponibilite(): void
+    {
+        $donnees = Flight::request()->data;
+        $recherche = [
+            'id_bungalow' => (string) $donnees->id_bungalow_recherche,
+            'nuits' => (string) $donnees->nuits_recherche,
+            'debut' => (string) $donnees->debut_recherche,
+        ];
+        $erreurs = [];
+        $idBungalow = filter_var($recherche['id_bungalow'], FILTER_VALIDATE_INT);
+        $nuits = filter_var($recherche['nuits'], FILTER_VALIDATE_INT);
+
+        if ($idBungalow === false || $idBungalow < 1) {
+            $erreurs[] = 'Choisissez un bungalow valide.';
+        }
+        if ($nuits === false || $nuits < 1) {
+            $erreurs[] = 'Le nombre de nuits doit être un entier positif.';
+        }
+
+        $arriveeLibre = null;
+        if ($erreurs === []) {
+            try {
+                $arriveeLibre = RechercheDisponibilite::prochaineArriveeLibre(
+                    Base::ouvrir(),
+                    $idBungalow,
+                    $nuits,
+                    $recherche['debut']
+                );
+            } catch (DomainException | InvalidArgumentException $exception) {
+                $erreurs[] = $exception->getMessage();
+            }
+        }
+
+        $this->page([
+            'recherche' => $recherche,
+            'rechercheResultat' => [
+                'erreurs' => $erreurs,
+                'arrivee' => $arriveeLibre,
+            ],
+        ]);
+    }
+
     private function page(array $extra = []): void
     {
         $db = Base::ouvrir();
@@ -223,6 +265,8 @@ final class AccueilController
             'saisie' => [],
             'resultat' => null,
             'message' => null,
+            'recherche' => [],
+            'rechercheResultat' => null,
         ]);
     }
 

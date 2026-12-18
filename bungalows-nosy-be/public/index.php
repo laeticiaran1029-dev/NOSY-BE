@@ -11,6 +11,7 @@ Flight::set('flight.views.path', __DIR__ . '/../app/views');
 $controller = new AccueilController();
 Flight::route('GET /', [$controller, 'accueil']);
 Flight::route('POST /devis', [$controller, 'devis']);
+Flight::route('POST /rechercher-disponibilite', [$controller, 'rechercherDisponibilite']);
 Flight::route('POST /reserver', [$controller, 'reserver']);
 Flight::route('POST /annuler/@id', [$controller, 'annuler']);
 

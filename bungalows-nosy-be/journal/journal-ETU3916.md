@@ -14,7 +14,7 @@
 Messages de commit : une phrase courte en français, à l'infinitif ou au nom. Exemple : `Ajout du contrôle de capacité`.
 
 ## Journal
-2bf047bc435b68f04dc0b8f46b80b47bf6a5d383
+
 | N°  | Date et heure | Niveau  | Tâche réalisée                      | Hash du commit | Jeu d'essai vérifié                                                 | Remarque                                      |
 | --- | ------------- | ------- | ----------------------------------- | -------------- | ------------------------------------------------------------------- | --------------------------------------------- |
 | 0   | 18/12 12h18   | 1       | COntrole de date (R1)               | `bc1603b`      | Vanille	30 février 2027 → 4 mars 2027  refus                        |                                               |
@@ -25,8 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5   | 18/12 14:48   | 2       | durée de sejour mini (R7)           | `8c65db5`      | test s  ur 24 au 26 decembre                                        |                                               |
 | 6   | 18/12 16:13   | 3       | Annulation                          | `bf047bc`      | Rakoto (Ylang, 10 → 14 janvier 2027, net 456 000, versé 137 000)	27 | il y a vait pas de choix du date d'annulation |
 | 7   | 18/12 16:13   | bonus A | form de recherche                   | `494c03f`      | -                                                                   |
-
-
+| 8   | 18/12 16:40   | bonus A | recherche dispo                     | `27650bb`      | -                                                                   |
 
 
 
@@ -42,8 +41,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Étiquettes de fin de niveau posées par moi
 
-| Niveau | Étiquette Git | Hash |
-| ------ | ------------- | ---- |
-| 1      | `niveau-1`    |      |
-| 2      | `niveau-2`    |      |
-| 3      | `niveau-3`    |      |
+| Niveau | Étiquette Git | Hash      |
+| ------ | ------------- | --------- |
+| 1      | `niveau-1`    | `f0d161f` |
+| 2      | `niveau-2`    | `d6854b4` |
+| 3      | `niveau-3`    |           |

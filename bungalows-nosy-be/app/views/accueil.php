@@ -97,25 +97,37 @@ $s = $saisie;
 
 <section>
   <h2>Rechercher une prochaine arrivée libre</h2>
-  <div class="grille">
+  <?php $idBungalowRecherche = $recherche['id_bungalow'] ?? ($bungalows[0]['id'] ?? ''); ?>
+  <form method="post" action="/rechercher-disponibilite" class="grille">
     <label>Bungalow
-      <select name="bungalow_recherche">
+      <select name="id_bungalow_recherche" required>
         <?php foreach ($bungalows as $b): ?>
-          <option value="<?= $e($b['id']) ?>">
+          <option value="<?= $e($b['id']) ?>" <?= (string) $idBungalowRecherche === (string) $b['id'] ? 'selected' : '' ?>>
             <?= $e($b['nom']) ?> — <?= $e($b['capacite']) ?> pl.
           </option>
         <?php endforeach; ?>
       </select>
     </label>
     <label>Durée du séjour (nuits)
-      <input type="number" name="nuits_recherche" min="1" value="1">
+      <input type="number" name="nuits_recherche" min="1" value="<?= $e($recherche['nuits'] ?? 1) ?>" required>
     </label>
     <label>Date de début de recherche
-      <input type="date" name="debut_recherche" value="<?= $e($jour) ?>">
+      <input type="date" name="debut_recherche" value="<?= $e($recherche['debut'] ?? $jour) ?>" required>
     </label>
-    <label>&nbsp;<button type="button" disabled>Rechercher une date libre</button></label>
-  </div>
-  <p><small>La recherche et l’affichage du résultat seront activés après l’ajout de leur traitement.</small></p>
+    <label>&nbsp;<button type="submit">Rechercher une date libre</button></label>
+  </form>
+  <?php if ($rechercheResultat !== null): ?>
+    <?php if ($rechercheResultat['erreurs']): ?>
+      <ul class="erreur">
+        <?php foreach ($rechercheResultat['erreurs'] as $texte): ?><li><?= $e($texte) ?></li><?php endforeach; ?>
+      </ul>
+    <?php elseif ($rechercheResultat['arrivee'] !== null): ?>
+      <p class="ok">Première arrivée libre : <strong><?= $e($rechercheResultat['arrivee']) ?></strong>
+        pour <?= $e($recherche['nuits']) ?> nuit(s).</p>
+    <?php else: ?>
+      <p>Aucune arrivée libre trouvée dans l’horizon d’un an.</p>
+    <?php endif; ?>
+  <?php endif; ?>
 </section>
 
 <section>
