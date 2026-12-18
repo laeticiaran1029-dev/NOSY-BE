@@ -15,15 +15,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 2bf047bc435b68f04dc0b8f46b80b47bf6a5d383
-| N°  | Date et heure | Niveau | Tâche réalisée                      | Hash du commit | Jeu d'essai vérifié                                                 | Remarque                         |
-| --- | ------------- | ------ | ----------------------------------- | -------------- | ------------------------------------------------------------------- | -------------------------------- |
-| 0   | 18/12 12h18   | 1      | COntrole de date (R1)               | `bc1603b`      | Vanille	30 février 2027 → 4 mars 2027  refus                        |                                  |
-| 1   | 18/12 12:59   | 1      | Controle de capacité (R3)           | `213f889`      | Vanille	10 → 13 février 2027	2 / 5  refus                           |                                  |
-| 2   | 18/12 13:16   | 1      | Controle de durée et nb adulte (R4) | `5ed8f0a`      | Vanille	10 février → 13 mars 2027 refus                             |                                  |
-| 3   | 18/12 14:19   | 2      | Tarification saison (R5)            | `5d1c07b`      | Vanille, 4 → 7 février 2027, inconnu                                | On conde en dure les coefficient |
-| 4   | 18/12 14:33   | 2      | Tarification weekend (R6)           | `8c9e506`      | Vanille, 4 → 7 février 2027, inconnu                                | On conde en dure les coefficient |
-| 5   | 18/12 14:48   | 2      | durée de sejour mini (R7)           | `8c65db5`      | test s  ur 24 au 26 decembre                                        |                                  |
-| 6   | 18/12 16:13   | 3      | Annulation                          | `bf047bc`      | Rakoto (Ylang, 10 → 14 janvier 2027, net 456 000, versé 137 000)	27 |   il y a vait pas de choix du date d'annulation    |
+| N°  | Date et heure | Niveau | Tâche réalisée                      | Hash du commit | Jeu d'essai vérifié                                                 | Remarque                                      |
+| --- | ------------- | ------ | ----------------------------------- | -------------- | ------------------------------------------------------------------- | --------------------------------------------- |
+| 0   | 18/12 12h18   | 1      | COntrole de date (R1)               | `bc1603b`      | Vanille	30 février 2027 → 4 mars 2027  refus                        |                                               |
+| 1   | 18/12 12:59   | 1      | Controle de capacité (R3)           | `213f889`      | Vanille	10 → 13 février 2027	2 / 5  refus                           |                                               |
+| 2   | 18/12 13:16   | 1      | Controle de durée et nb adulte (R4) | `5ed8f0a`      | Vanille	10 février → 13 mars 2027 refus                             |                                               |
+| 3   | 18/12 14:19   | 2      | Tarification saison (R5)            | `5d1c07b`      | Vanille, 4 → 7 février 2027, inconnu                                | On conde en dure les coefficient              |
+| 4   | 18/12 14:33   | 2      | Tarification weekend (R6)           | `8c9e506`      | Vanille, 4 → 7 février 2027, inconnu                                | On conde en dure les coefficient              |
+| 5   | 18/12 14:48   | 2      | durée de sejour mini (R7)           | `8c65db5`      | test s  ur 24 au 26 decembre                                        |                                               |
+| 6   | 18/12 16:13   | 3      | Annulation                          | `bf047bc`      | Rakoto (Ylang, 10 → 14 janvier 2027, net 456 000, versé 137 000)	27 | il y a vait pas de choix du date d'annulation |
 
 
 
@@ -35,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre              | Suite donnée (hash) |
 | ------ | --------- | ------------------------------------- | ------------------- |
 | 1      | `6351d80` | verifie si les conditions sont exacte | -                   |
-| 2      |           |                                       |                     |
+| 2      | `63c32bc` | pas de remarque                       | -                   |
 | 3      |           |                                       |                     |
 
 ## Étiquettes de fin de niveau posées par moi
