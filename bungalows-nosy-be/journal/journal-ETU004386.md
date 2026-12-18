@@ -10,7 +10,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 |18/12 13:37 |1 |Disponnibilité (R2) |6351d80|entree la meme date dans le meme hotel , entre un nombre de client superieur a la disponnibilté des chambres|j ai oublié de changer l appel d erreur dans AccueilController.php et je pensais que la fonction n a pas marché |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
