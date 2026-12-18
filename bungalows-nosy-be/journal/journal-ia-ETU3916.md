@@ -16,12 +16,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-|---|---|---|---|---|---|---|---|
-| 0 | 12h27 | Copilote, GPT luna 6 | deplace les fonction de index.php dans des fichier dedier pour avoir un route plus propre | Modifiée | - | relecture | `bc1603b` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| N°  | Heure | Outil et modèle      | Demande (résumé en une phrase)                                                            | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+| --- | ----- | -------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------- | ----------------- | ------------------------------------------- | -------------- |
+| 0   | 12h27 | Copilote, GPT luna 6 | deplace les fonction de index.php dans des fichier dedier pour avoir un route plus propre | Modifiée                              | -                 | relecture                                   | `bc1603b`      |
+| 1   | 14:41 | Copilote, GPT luna 6 | met les dates de verficiation exacte pour les tarification                                | gardée                                | -                 | jeu d'essai                                 | `8c65db5`      |
+| 2   |       |                      |                                                                                           |                                       |                   |                                             |                |
+| 3   |       |                      |                                                                                           |                                       |                   |                                             |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
