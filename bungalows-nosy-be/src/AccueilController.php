@@ -49,6 +49,9 @@ final class AccueilController
                 )
             );
         }
+        if ($erreurs === [] && !Disponnibilite::estLibre($db, $saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+                $erreurs[] = 'Le bungalow est occupé sur cette période.';
+        }
 
         $this->page([
             'saisie' => $saisie,
