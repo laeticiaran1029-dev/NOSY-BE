@@ -16,4 +16,30 @@ class Remise
         }
         return 0;
     }
+        public static function pourcentageFidelite(PDO $pdo, string $email, string $jour, bool $hauteSaison): int
+    {
+        if ($hauteSaison) {
+            return 0;
+        }
+
+        $requete = $pdo->prepare(
+            "SELECT COUNT(*) FROM reservation
+            WHERE lower(trim(email)) = :email
+                AND statut = 'CONFIRMEE'
+                AND depart <= :jour"
+        );
+        $requete->execute([
+            'email' => strtolower(trim($email)),
+            'jour'  => $jour,
+        ]);
+        $sejours = (int) $requete->fetchColumn();
+
+        if ($sejours >= 5) {
+            return 8;
+        }
+        if ($sejours >= 2) {
+            return 5;
+        }
+        return 0;
+    }
 }
