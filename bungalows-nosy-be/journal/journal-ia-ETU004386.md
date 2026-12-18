@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RANAIVOSON Maeva Laeticia
 **Numéro étudiant :** ETU004386
-**Binôme avec :** NOM Prénom (ETU0000)
+**Binôme avec :** RAKOTOMILIARISON Ny Aina Lucas(ETU3916)
 
 ## Règle
 
