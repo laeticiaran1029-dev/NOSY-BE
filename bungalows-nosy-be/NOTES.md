@@ -1,31 +1,49 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Ny Aina Lucas RAKOTOMILIARISON et Maeva Laeticia RANAIVOSON
+**Groupe / classe :** p18 Groupe A et Groupe B
 
 ## Répartition du travail
 
-| Niveau | Personne A | Personne B |
-|---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| Niveau | Personne A                                                                            | Personne B                                    |
+| ------ | ------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 1      | Validation des dates, de la capacité, de la durée et du nombre d'adultes (R1, R3, R4) | Disponibilité (R2)                            |
+| 2      | Saisons, majoration week-end et séjour minimal (R5 à R7)                              | Remises, taxe de séjour et acompte (R8 à R12) |
+| 3      | Annulation et pénalités (R13, R14)                                                    | Réservation sûre et concurrence (R9, R15)     |
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+| Classe              | Rôle                                                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Base`              | Ouvre les connexions SQLite et initialise le schéma et les données de démonstration.                           |
+| `Dates`             | Valide et manipule les dates, calcule les écarts et énumère les nuits d'un séjour.                             |
+| `Validation`        | Contrôle les dates (R1), la capacité (R3), la durée maximale et le nombre d'adultes (R4).                      |
+| `Disponnibilite`    | Vérifie en base les réservations confirmées et les périodes de fermeture qui bloquent un bungalow (R2).        |
+| `Tarification`      | Détermine le coefficient de saison, le prix des nuits avec majoration week-end et la durée minimale (R5 à R7). |
+| `Remise`            | Calcule les remises de durée et de fidélité et choisit celle qui s'applique (R8 à R10).                        |
+| `Paiement`          | Calcule la taxe de séjour et l'acompte (R11, R12).                                                             |
+| `AccueilController` | Traite les routes de la page et du devis, appelle les règles métier et transmet le résultat à la vue.          |
 
 ## Cas limites repérés (au moins 5)
 
-| N° | Exigence | Cas limite | Décision prise | Comment vérifié |
-|---|---|---|---|---|
-| 1 | | | | |
+| N°  | Exigence | Cas limite                                                                                   | Décision prise                                                                                                                                                     | Comment vérifié                                                                                                                                              |
+| --- | -------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | R1       | Arrivée le 30 février 2027.                                                                  | Refuser la date; ne pas ajouter de refus de capacité ou de durée si une date est invalide.                                                                         | Vérification directe de `Validation::validerDates` : un seul refus pour les dates invalides.                                                                 |
+| 2   | R3       | 2 adultes et 5 enfants dans Vanille (capacité 4).                                            | Arrondir les enfants au supérieur : 3 places enfants, donc 5 places requises; refuser.                                                                             | Vérification directe de `Validation::validerCapacite` : un refus de capacité.                                                                                |
+| 3   | R4       | Séjour de 30 nuits puis de 31 nuits; demande sans adulte.                                    | 30 nuits est permis; 31 nuits est refusé. L'absence d'adulte est également signalée, avec les autres refus R3/R4 éventuels.                                        | Vérification directe de `Validation::validerDureeEtAdultes` : 30 nuits sans refus; 31 nuits et 0 adulte donnent deux refus.                                  |
+| 4   | R5, R6   | Nuit du 14 juillet puis du 15 juillet; vendredi en basse saison et vendredi en haute saison. | Le 14 juillet est moyen (120 %), le 15 juillet est haut (150 %); le vendredi ajoute 20 %, multiplicativement.                                                      | Vérification directe : Vanille à 180 000 Ar donne 180 000 Ar le jeudi 4 février, 216 000 Ar le vendredi 5 février et 324 000 Ar le vendredi 16 juillet 2027. |
+| 5   | R7       | Séjour du 23 au 24 décembre, puis du 24 au 25 décembre.                                      | Le départ n'est pas une nuit : le premier séjour n'inclut pas la nuit du 24 et a le minimum haute saison de 3 nuits; le second inclut cette nuit et exige 5 nuits. | Vérification directe de `Tarification::dureeMinimale` : respectivement 3 et 5 nuits minimales.                                                               |
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| Taux de pénalité | Hors haute saison                | Haute saison                     |
+| ---------------- | -------------------------------- | -------------------------------- |
+| 0 %              | 14 jours ou plus                 | 28 jours ou plus                 |
+| 30 %             | 7 à 13 jours                     | 14 à 27 jours                    |
+| 70 %             | 2 à 6 jours                      | 4 à 13 jours                     |
+| 100 %            | 0 ou 1 jour, ou arrivée dépassée | 0 à 3 jours, ou arrivée dépassée |
+
+Pour R14, la saison est déterminée uniquement par la nuit d'arrivée. Si l'arrivée est en haute saison, les seuils de jours sont doublés.
 
 ## Réponses aux questions
 1. La condition :  'arrivee' => $dateArrivee,
