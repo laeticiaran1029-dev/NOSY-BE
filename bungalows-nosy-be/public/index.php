@@ -8,7 +8,7 @@ use Bungalows\AccueilController;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
- $controller = new AccueilController();
+$controller = new AccueilController();
 Flight::route('GET /', [$controller, 'accueil']);
 Flight::route('POST /devis', [$controller, 'devis']);
 
