@@ -25,15 +25,15 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `5ed8f0a` | Un nombre d'enfants négatif n'est pas refusé : 3 adultes et -4 enfants passent le contrôle de capacité d'un bungalow de 2 places. Ajouter un refus. | |
+| 2 | `8c65db5` | La haute saison est testée avec `=== 150` en dehors de `Tarification`, car la constante est privée. Ajouter une méthode `estHauteSaison()` dans `Tarification`. | |
+| 3 | `2bf047b` | Les montants et les refus sont conformes aux jeux d'essai. Le contrôle `statut !== 'CONFIRMEE'` (lignes 30 à 32) n'est jamais atteint, car la table n'autorise que `CONFIRMEE` et `ANNULEE` : on peut le supprimer. | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `f0d161f` |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | `d6854b4`|
 | 3 | `niveau-3` | |
 

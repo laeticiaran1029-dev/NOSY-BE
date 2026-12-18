@@ -29,6 +29,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 9 | 16h00 | claude, Sonnet 5.5 | Écrire et tester le script de preuve de concurrence. | Gardée : code de `concurrence.php` proposé par l'IA. | Déplacement du fichier à la racine. | Script lancé : 2 réservations sans verrou, 1 avec. | `84939bd` |
 | 10 | 16h12 | claude, Sonnet 5.5 | Répondre à la question 7 sur la double réservation. | Gardée : réponse écrite par l'IA dans `NOTES.md`. | Aucune | Comparée au résultat de `concurrence.php`. | `7431f5f` |
 | 11 | 16:14| claude, Sonnet 5.5 | Répondre aux questions 3 et 4. | Gardée : réponses écrites par l'IA dans `NOTES.md`. | Aucune | Comparées aux exigences R9 à R11. | `7431f5f` |
+| 13 | HEURE | claude, Sonnet 5.5 | Relire `Annulation.php` pour la relecture croisée. | Gardée : remarque proposée par l'IA. | (à préciser, ou « aucune ») | Jeux d'essai d'annulation lancés par l'IA sur une base en mémoire. |
 
 ## Bilan personnel (trois à cinq lignes)
 

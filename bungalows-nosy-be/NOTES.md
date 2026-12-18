@@ -23,6 +23,7 @@
 | `Remise`            | Calcule les remises de durée et de fidélité et choisit celle qui s'applique (R8 à R10).                        |
 | `Paiement`          | Calcule la taxe de séjour et l'acompte (R11, R12).                                                             |
 | `Annulation` | Calcule la pénalité, le remboursement et le reste dû, puis annule logiquement une réservation (R13, R14). |
+| `Reservation` | Vérifie la disponibilité et enregistre dans la même transaction (R15). |
 | `AccueilController` | Traite les routes de la page, du devis et de l'annulation, appelle les règles métier et transmet le résultat à la vue. |
 
 ## Cas limites repérés (au moins 5)
@@ -47,13 +48,18 @@
 Pour R14, la saison est déterminée uniquement par la nuit d'arrivée. Si l'arrivée est en haute saison, les seuils de jours sont doublés.
 
 ## Réponses aux questions
-1. La condition :  'arrivee' => $dateArrivee,
-                    'depart' => $dateDepart
+1. La condition : `arrivee < :depart AND depart > :arrivee`. Deux séjours se chevauchent si chacun commence avant la fin de l'autre.
 2. La disponibilité doit accepter une arrivée le jour du depart d'un autre client, car le premier client quitte le bungalow le meme jour. Le deuxième client peut donc arriver le meme jour, car le jour du depart ne compte pas comme une nuit dans le séjour.
 3. « Non cumulable » (R10) : le client a droit aux deux remises, mais seule la plus forte s'applique. « Non applicable » (R9) : la remise de fidélité n'existe pas si une nuit est en haute saison.
 4. La taxe n'est comptée que sur les 7 premières nuits : 2 000 Ar × 2 adultes × 7 = 28 000 Ar.
-5. Double réservation sans verrou : A vérifie (libre) → B vérifie (libre) → A insère → B insère. Avec `BEGIN IMMEDIATE`, A verrouille l'écriture avant de vérifier : B doit attendre (ou reçoit « database is locked »), puis voit le bungalow occupé.
+5. Le 14 juillet est en saison moyenne : 13 jours tombe dans le palier 7 à 13, soit 30 %. Le 15 juillet est en haute saison : les seuils sont doublés (R14), 13 jours tombe dans le palier 4 à 13, soit 70 %.
+6. Avec `DELETE`, la gérante perdrait la trace de l'annulation, par exemple la pénalité, le remboursement et la date d'annulation, ainsi que les coordonnées du client.
+7. Double réservation sans verrou : A vérifie (libre) → B vérifie (libre) → A insère → B insère. Avec `BEGIN IMMEDIATE`, A verrouille l'écriture avant de vérifier : B doit attendre (ou reçoit « database is locked »), puis voit le bungalow occupé.
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+- **Symptôme :** une arrivée le jour du départ d'un autre client (Ylang, 16 → 18 janvier) était refusée « occupé ».
+- **Cause :** la requête de disponibilité utilisait `depart >= :arrivee` au lieu de `depart > :arrivee`.
+- **Pourquoi c'est faux :** le jour du départ n'est pas une nuit, les deux séjours n'ont aucune nuit en commun.
+- **Correction :** remplacer `>=` par `>` dans `Disponnibilite::estLibre()`.
+- **Leçon :** tester les cas limites, où les dates se touchent.
