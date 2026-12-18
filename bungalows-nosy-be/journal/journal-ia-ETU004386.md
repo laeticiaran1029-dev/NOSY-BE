@@ -23,6 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 14h11 |claude, Sonnet 5.5 | Écrire la règle R8. | Gardée : code proposé par l'IA. | Faute de frappe corrigée (17 au lieu de 7). | Test avec 6, 7, 13 et 14 nuits. | `757b76f` |
 | 4 | Vers 14h30 |claude, Sonnet 5.5 | Écrire la règle R9 et corriger les erreurs. | Gardée : code proposé par l'IA. | Ligne `fetchColumn()` ajoutée, doublons supprimés. | Script fourni par l'IA : 7 cas sur 7 réussis. | `f8d8c39` |
 | 5 | 14:53|claude, Sonnet 5.5 ,chatgpt mode think|,ecrire la requete de calculer(), Écrire la règle R10. | Gardée : code proposé par l'IA. | copier dans le projet| Remises des cas C, D, D2, E et F comparées au sujet. | `955a478` |
+| 6 | 14h59 | Claude Code, Sonnet 5.5 | Expliquer et écrire la règle R11 (taxe de séjour). | Gardée : code de `taxe()` proposé par l'IA, avec l'explication. | (à préciser, ou « aucune ») | Taxe des cas B, D, D2, F et H : 28 000, 30 000, 20 000, 28 000, 24 000. | `1a34cd1` |
 
 ## Bilan personnel (trois à cinq lignes)
 

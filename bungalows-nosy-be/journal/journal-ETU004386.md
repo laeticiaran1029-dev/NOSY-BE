@@ -11,8 +11,9 @@
 |---|---|---|---|---|---|---|
 | 1 | 18/12 13h37 | 1 | Disponibilité (R2) | `6351d80` | Même bungalow et mêmes dates : refus si la période est déjà occupée. | J'avais oublié de modifier l'appel de la fonction d'erreur dans `AccueilController.php`. Je pensais donc que ma fonction ne fonctionnait pas. |
 | 2 | 18/12 14h14 | 2 | Remise de longue durée (R8) | `757b76f` | 6 nuits : 0 %, 7 : 10 %, 13 : 10 %, 14 : 15 % | Faute de frappe (17 au lieu de 7) repérée par le test et corrigée. |
-| 3 | 18/12 14h31 | 2 | Remise de fidélité (R9) | `HASH_R9` | Pourcentage des cas D (Faly) : 8 %, D2 (Rakoto) : 5 %, E (Faly, haute saison) : aucune | Ligne `fetchColumn()` oubliée et lignes collées en double, corrigées. |
-| 4 | 18/12 HEURE_R10 | 2 | Non-cumul des remises (R10) | `HASH_R10` | Remises des cas C : 133 200, D : 74 880, D2 : 46 800, E : aucune, F : 555 000 | On garde la remise la plus forte ; à égalité, la longue durée. |
+| 3 | 18/12 14h31 | 2 | Remise de fidélité (R9) | `1fd1187` | Pourcentage des cas D (Faly) : 8 %, D2 (Rakoto) : 5 %, E (Faly, haute saison) : aucune | Ligne `fetchColumn()` oubliée et lignes collées en double, corrigées. |
+| 4 | 18/12 HEURE_R10 | 2 | Non-cumul des remises (R10) | `955a478` | Remises des cas C : 133 200, D : 74 880, D2 : 46 800, E : aucune, F : 555 000 | On garde la remise la plus forte ; à égalité, la longue durée. |
+| 5 | 18/12 14h59 | 2 | Taxe de séjour (R11) | `1a34cd1` | Cas B : 28 000 ; D : 30 000 (enfant exonéré) ; D2 : 20 000 ; F : 28 000 (14 nuits, 7 comptées) ; H : 24 000 | La taxe n'est pas remisée et se paie sur place. |
 
 
 ## Relectures croisées
