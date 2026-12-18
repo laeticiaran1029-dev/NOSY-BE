@@ -21,6 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1   | 18/12 12:59   | 1      | Controle de capacité (R3)           | `213f889`      | Vanille	10 → 13 février 2027	2 / 5  refus    |                                  |
 | 2   | 18/12 13:16   | 1      | Controle de durée et nb adulte (R4) | `5ed8f0a`      | Vanille	10 février → 13 mars 2027 refus      |                                  |
 | 3   | 18/12 14:19   | 2      | Tarification saison (R5)            | `5d1c07b`      | Vanille, 4 → 7 février 2027, inconnu         | On conde en dure les coefficient |
+| 4   | 18/12 14:33   | 2      | Tarification weekend (R6)           | `8c9e506`      | Vanille, 4 → 7 février 2027, inconnu         | On conde en dure les coefficient |
+
 
 ## Relectures croisées
 
