@@ -105,12 +105,15 @@ $s = $saisie;
         <td class="n"><?= $ar($r['net']) ?></td><td class="n"><?= $ar($r['verse']) ?></td>
         <td><?= $e($r['statut']) ?><?= $r['statut'] === 'ANNULEE' ? ' (pénalité ' . $ar($r['penalite']) . ', remb. ' . $ar($r['remboursement']) . ')' : '' ?></td>
         <td><?php if ($r['statut'] === 'CONFIRMEE'): ?>
-          <form method="post" action="/annuler/<?= $e($r['id']) ?>"><input type="hidden" name="jour" value="<?= $e($jour) ?>"><button>Annuler</button></form>
+          <form method="post" action="/annuler/<?= $e($r['id']) ?>">
+            <label>Date d’annulation <input type="date" name="jour" value="<?= $e($jour) ?>" required></label>
+            <button>Annuler</button>
+          </form>
         <?php endif; ?></td>
       </tr>
     <?php endforeach; ?>
   </table>
-  <p><small>Date du jour utilisée pour l'annulation : <?= $e($jour) ?> (modifiable dans le formulaire).</small></p>
+  <p><small>La date d’annulation est préremplie avec la date du jour (simulation); modifiez-la dans le formulaire de la réservation concernée.</small></p>
 </section>
 </main>
 </body>
