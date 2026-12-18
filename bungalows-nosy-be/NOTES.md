@@ -28,9 +28,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | | | |
 
 ## Réponses aux questions
-
-1. 
-2. 
+1. La condition :  'arrivee' => $dateArrivee,
+                    'depart' => $dateDepart
+2. La disponibilité doit accepter une arrivée le jour du depart d'un autre client, car le premier client quitte le bungalow le meme jour. Le deuxième client peut donc arriver le meme jour, car le jour du depart ne compte pas comme une nuit dans le séjour.
 
 ## Bogue le plus instructif
 
