@@ -51,6 +51,7 @@ Pour R14, la saison est déterminée uniquement par la nuit d'arrivée. Si l'arr
 2. La disponibilité doit accepter une arrivée le jour du depart d'un autre client, car le premier client quitte le bungalow le meme jour. Le deuxième client peut donc arriver le meme jour, car le jour du depart ne compte pas comme une nuit dans le séjour.
 3. « Non cumulable » (R10) : le client a droit aux deux remises, mais seule la plus forte s'applique. « Non applicable » (R9) : la remise de fidélité n'existe pas si une nuit est en haute saison.
 4. La taxe n'est comptée que sur les 7 premières nuits : 2 000 Ar × 2 adultes × 7 = 28 000 Ar.
+5. Double réservation sans verrou : A vérifie (libre) → B vérifie (libre) → A insère → B insère. Avec `BEGIN IMMEDIATE`, A verrouille l'écriture avant de vérifier : B doit attendre (ou reçoit « database is locked »), puis voit le bungalow occupé.
 
 ## Bogue le plus instructif
 
