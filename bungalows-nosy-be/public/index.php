@@ -11,6 +11,7 @@ Flight::set('flight.views.path', __DIR__ . '/../app/views');
 $controller = new AccueilController();
 Flight::route('GET /', [$controller, 'accueil']);
 Flight::route('POST /devis', [$controller, 'devis']);
+Flight::route('POST /reserver', [$controller, 'reserver']);
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation

@@ -19,10 +19,9 @@ final class AccueilController
         $this->page();
     }
 
-    public function devis(): void
+    /** Contrôles R1 à R7 puis devis : utilisé par devis() et reserver(). */
+    private function calculer(array $saisie, string $jour): array
     {
-        $saisie = $this->demande();
-        $jour = $this->jourDuFormulaire();
         $erreurs = Validation::validerDates($saisie['arrivee'], $saisie['depart'], $jour);
         $prixBase = null;
         $demandeValide = false;
@@ -107,19 +106,58 @@ final class AccueilController
             ];
         }
 
+        return [
+            'erreurs' => $erreurs,
+            'lignes'  => $lignes,
+            'detail'  => $detail,
+            'net'     => $remise['net'] ?? 0,
+            'taxe'    => $taxe ?? 0,
+            'acompte' => $acompte ?? 0,
+        ];
+    }
+
+    public function devis(): void
+    {
+        $saisie = $this->demande();
+        $jour = $this->jourDuFormulaire();
+        $r = $this->calculer($saisie, $jour);
+
         $this->page([
             'saisie' => $saisie,
             'jour' => $jour,
-            'resultat' => [
-                'erreurs' => $erreurs,
-                'lignes' => $lignes,
-                'detail' => $detail,
-                'reservable' => false,
-            ],
-            'message' => $erreurs === [] ? [
+            'resultat' => $r + ['reservable' => $r['erreurs'] === []],
+            'message' => $r['erreurs'] === [] ? [
                 'type' => 'ok',
                 'texte' => 'Demande acceptable : voici votre devis.',
             ] : null,
+        ]);
+    }
+
+    /** POST /reserver : refait les contrôles et le devis, puis enregistre. */
+    public function reserver(): void
+    {
+        $saisie = $this->demande();
+        $jour = $this->jourDuFormulaire();
+        $r = $this->calculer($saisie, $jour);
+        $message = null;
+
+        if ($r['erreurs'] === []) {
+            $enregistree = Reservation::enregistrer(
+                Base::ouvrir(), $saisie, $r['net'], $r['taxe'], $r['acompte'], $jour
+            );
+
+            if ($enregistree) {
+                $message = ['type' => 'ok', 'texte' => 'Réservation enregistrée, acompte versé.'];
+            } else {
+                $r['erreurs'][] = 'Le bungalow est occupé sur cette période.';
+            }
+        }
+
+        $this->page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => $r + ['reservable' => false],
+            'message' => $message,
         ]);
     }
     private function page(array $extra = []): void
