@@ -31,4 +31,16 @@ class Validation
 
         return $erreurs;
     }
+
+    public static function validerCapacite(int $adultes, int $enfants, int $capacite): array
+    {
+        $placesEnfants = intdiv($enfants, 2) + ($enfants % 2 > 0 ? 1 : 0);
+        $placesNecessaires = $adultes + $placesEnfants;
+
+        if ($placesNecessaires > $capacite) {
+            return ["Capacité dépassée : cette demande nécessite $placesNecessaires places, mais le bungalow n’en offre que $capacite."];
+        }
+
+        return [];
+    }
 }
