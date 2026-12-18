@@ -19,6 +19,7 @@ $s = $saisie;
   input, select, button { padding: 7px; font: inherit; }
   button { background: #222E76; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
   button.vert { background: #76B729; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   th, td { border-bottom: 1px solid #e3e6ee; padding: 6px 8px; text-align: left; }
   td.n, th.n { text-align: right; }
@@ -93,6 +94,29 @@ $s = $saisie;
   <?php endif; ?>
 </section>
 <?php endif; ?>
+
+<section>
+  <h2>Rechercher une prochaine arrivée libre</h2>
+  <div class="grille">
+    <label>Bungalow
+      <select name="bungalow_recherche">
+        <?php foreach ($bungalows as $b): ?>
+          <option value="<?= $e($b['id']) ?>">
+            <?= $e($b['nom']) ?> — <?= $e($b['capacite']) ?> pl.
+          </option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+    <label>Durée du séjour (nuits)
+      <input type="number" name="nuits_recherche" min="1" value="1">
+    </label>
+    <label>Date de début de recherche
+      <input type="date" name="debut_recherche" value="<?= $e($jour) ?>">
+    </label>
+    <label>&nbsp;<button type="button" disabled>Rechercher une date libre</button></label>
+  </div>
+  <p><small>La recherche et l’affichage du résultat seront activés après l’ajout de leur traitement.</small></p>
+</section>
 
 <section>
   <h2>Réservations</h2>
