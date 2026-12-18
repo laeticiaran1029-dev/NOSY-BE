@@ -58,13 +58,13 @@ final class AccueilController
             'jour' => $jour,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs === [] ? [['Contrôles R1, R3 et R4', 'Demande valide']] : [],
+                'lignes' => $erreurs === [] ? [['Contrôles R1 à  R4', 'Demande acceptable']] : [],
                 'detail' => [],
                 'reservable' => false,
             ],
             'message' => $erreurs === [] ? [
                 'type' => 'ok',
-                'texte' => 'La demande passe les contrôles R1, R3 et R4. La disponibilité n’est pas encore vérifiée.',
+                'texte' => 'Demande acceptable : les contrôles R1 à R4 sont passés.',
             ] : null,
         ]);
     }
