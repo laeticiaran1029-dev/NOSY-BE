@@ -30,11 +30,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
-| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-| ------ | --------- | ------------------------ | ------------------- |
-| 1      |           |                          |                     |
-| 2      |           |                          |                     |
-| 3      |           |                          |                     |
+| Niveau | Hash relu | Remarque faite à l'autre              | Suite donnée (hash) |
+| ------ | --------- | ------------------------------------- | ------------------- |
+| 1      | `6351d80` | verifie si les conditions sont exacte | -                   |
+| 2      |           |                                       |                     |
+| 3      |           |                                       |                     |
 
 ## Étiquettes de fin de niveau posées par moi
 
