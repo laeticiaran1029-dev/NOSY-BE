@@ -22,7 +22,7 @@ class Disponnibilite
             WHERE id_bungalow = :id
             AND statut = 'CONFIRMEE'
             AND arrivee < :depart
-            AND depart >= :arrivee
+            AND depart > :arrivee
         ";
 
         if ($idIgnore !== null) {
