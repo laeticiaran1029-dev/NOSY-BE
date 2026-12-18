@@ -25,6 +25,7 @@ final class AccueilController
         $jour = $this->jourDuFormulaire();
         $erreurs = Validation::validerDates($saisie['arrivee'], $saisie['depart'], $jour);
         $prixBase = null;
+        $demandeValide = false;
 
         if ($erreurs === []) {
             $db = Base::ouvrir();
@@ -50,9 +51,22 @@ final class AccueilController
                     $saisie['adultes']
                 )
             );
+            $demandeValide = $erreurs === [];
         }
-        if ($erreurs === [] && !Disponnibilite::estLibre($db, $saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
-                $erreurs[] = 'Le bungalow est occupé sur cette période.';
+
+        if ($demandeValide) {
+            $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+            $nuitsMinimales = Tarification::dureeMinimale($saisie['arrivee'], $saisie['depart']);
+            if ($nuits < $nuitsMinimales) {
+                $erreurs[] = "Séjour trop court : au moins $nuitsMinimales nuits sont requises pour cette période.";
+            }
+        }
+
+        if (
+            $demandeValide
+            && !Disponnibilite::estLibre($db, $saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])
+        ) {
+            $erreurs[] = 'Le bungalow est occupé sur cette période.';
         }
 
         $detail = [];
@@ -71,7 +85,7 @@ final class AccueilController
             'resultat' => [
                 'erreurs' => $erreurs,
                 'lignes' => $erreurs === [] ? [
-                    ['Contrôles R1 à R6', 'Demande acceptable'],
+                    ['Contrôles R1 à R7', 'Demande acceptable'],
                     ['Sous-total saisonnier et week-end', $sousTotalSaisonnier],
                 ] : [],
                 'detail' => $detail,
@@ -79,7 +93,7 @@ final class AccueilController
             ],
             'message' => $erreurs === [] ? [
                 'type' => 'ok',
-                'texte' => 'Demande acceptable : les contrôles R1 à R6 sont passés. Le séjour minimal et les autres éléments du devis ne sont pas encore appliqués.',
+                'texte' => 'Demande acceptable : les contrôles R1 à R7 sont passés. Les remises, la taxe et l’acompte restent à calculer.',
             ] : null,
         ]);
     }
