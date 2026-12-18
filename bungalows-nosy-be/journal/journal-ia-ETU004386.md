@@ -20,7 +20,15 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 |13:11|chatgpt ,think|  j'ai deja fait la class disponnibilité et créé la fonction est libre (puis j ai donné mon code) | modifié - ajout de id$ignore dans la condition if,periode de fermeture  |ajout des regle de reservations apres correction |sortie de resultat attendu correct 'Le bungalow est occupé sur cette période.' |e16781d |
-| 2 | | | | | | | |
+| 2 | 14:11|claude sonnet 5.5 | resumer moi les tache de personne B avec explication sur les fonctions à faire |Règle	Contenu	Méthode possible
+R8	Longue durée : 10 % dès 7 nuits, 15 % dès 14	pourcentageDuree(int $nbNuits): int
+R9	Fidélité : 5 % dès 2 séjours terminés, 8 % dès 5 ; rien si une nuit est en haute saison	pourcentageFidelite(PDO $pdo, string $email, string $jour, bool $hauteSaison): int
+R10	On garde la plus forte ; à égalité, la longue durée	calculer(...) : retourne le type, le pourcentage et le montant | j ai donc creer le fichier Remise.php et appliquer les regles |
+C:\S5\MR ROJO\EXAMEN\kit-etudiant-bungalows\bungalows-nosy-be>php -r "require 'src/Remise.php'; foreach ([6,7,13,14] as $n) echo $n, ' : ', Bungalows\Remise::pourcentageDuree($n), PHP_EOL;"
+6 : 0
+7 : 10
+13 : 10
+14 : 15 | |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
