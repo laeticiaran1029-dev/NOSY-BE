@@ -26,6 +26,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 6 | 14h59 | claude, Sonnet 5.5 | Expliquer et écrire la règle R11 (taxe de séjour). | Gardée : code de `taxe()` proposé par l'IA, avec l'explication. | (à préciser, ou « aucune ») | Taxe des cas B, D, D2, F et H : 28 000, 30 000, 20 000, 28 000, 24 000. | `1a34cd1` |
 | 7 | 15:17| claude, Sonnet 5.5 | Écrire la règle R12 (acompte). | Gardée : code de `acompte()` proposé par l'IA. | (à préciser, ou « aucune ») | Cas A, B, D, D2, F et G comparés au sujet. | `63c32bc` |
 | 8 | HEURE_R15 | claude, Sonnet 5.5 | Écrire la réservation protégée et la route `POST /reserver`. | Gardée : code de `Reservation.php` proposé par l'IA ; `AccueilController.php` et `index.php` modifiés directement par l'IA. | (à préciser, ou « aucune ») | Test par l'IA sur une copie du projet : réservation puis refus. | `15d9fba` |
+| 9 | 16h00 | claude, Sonnet 5.5 | Écrire et tester le script de preuve de concurrence. | Gardée : code de `concurrence.php` proposé par l'IA. | Déplacement du fichier à la racine. | Script lancé : 2 réservations sans verrou, 1 avec. | `84939bd` |
 
 ## Bilan personnel (trois à cinq lignes)
 

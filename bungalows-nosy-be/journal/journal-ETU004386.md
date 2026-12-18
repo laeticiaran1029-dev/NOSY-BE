@@ -16,6 +16,7 @@
 | 5 | 18/12 14h59 | 2 | Taxe de séjour (R11) | `1a34cd1` | Cas B : 28 000 ; D : 30 000 (enfant exonéré) ; D2 : 20 000 ; F : 28 000 (14 nuits, 7 comptées) ; H : 24 000 | La taxe n'est pas remisée et se paie sur place. |
 | 6 | 18/12 15:17 | 2 | Acompte (R12) | `63c32bc` | Acompte des cas A : 184 000 ; B : 360 000 ; D : 259 000 ; D2 : 267 000 ; F : 944 000 ; G : 2 340 000 (arrivée dans moins de 7 jours) | 30 % du net arrondi au millier supérieur, sans dépasser le net. |
 | 7 | 18/12 15:52 | 3 | Réservation protégée par transaction et route `POST /reserver` (R15) | `15d9fba` | Vanille 8→15/02 : réservation enregistrée (net 1 198 800, versé 360 000), seconde demande refusée (occupé) | `BEGIN IMMEDIATE`, puis `COMMIT` ou `ROLLBACK`. |
+| 8 | 18/12 16h00 | 3 | Preuve de concurrence `concurrence.php` (R15) | `84939bd` | Sans verrou : 2 réservations ; avec `BEGIN IMMEDIATE` : seconde demande refusée, 1 réservation | Fichier d'abord créé dans `src/`, puis déplacé à la racine. |
 
 ## Relectures croisées
 
